@@ -159,6 +159,14 @@ const anthropicFable5Effort: ThinkingCapability = {
   budgetAdjustable: false,
 };
 
+// Claude Opus 5.5 / Sonnet 5.5 / Fable 5.2 share Fable 5's surface: the API
+// rejects budget_tokens and (on Opus 5.5 / Sonnet 5.5) disabled thinking, so
+// depth is controlled by effort alone. Haiku 5.5 defaults to medium effort.
+const anthropicHaiku55Effort: ThinkingCapability = {
+  ...anthropicFable5Effort,
+  defaultEffort: 'medium',
+};
+
 const kimiK3Effort = effortCapability('openai', ['low', 'high', 'max'], 'max');
 
 // TokenDance 网关统一 reasoning_effort（见 THINKING_CAPABILITIES 末尾的注释）
@@ -304,6 +312,10 @@ const THINKING_CAPABILITIES: Record<string, ThinkingCapability> = {
     'none',
   ),
 
+  [getModelMetadataKey('anthropic', 'claude-opus-5-5')]: anthropicFable5Effort,
+  [getModelMetadataKey('anthropic', 'claude-sonnet-5-5')]: anthropicFable5Effort,
+  [getModelMetadataKey('anthropic', 'claude-haiku-5-5')]: anthropicHaiku55Effort,
+  [getModelMetadataKey('anthropic', 'claude-fable-5-2')]: anthropicFable5Effort,
   [getModelMetadataKey('anthropic', 'claude-fable-5')]: anthropicFable5Effort,
   [getModelMetadataKey('anthropic', 'claude-opus-5')]: anthropicClaude5Effort,
   [getModelMetadataKey('anthropic', 'claude-sonnet-5')]: anthropicClaude5Effort,

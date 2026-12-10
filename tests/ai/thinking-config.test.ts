@@ -204,6 +204,21 @@ describe('thinking config normalization', () => {
     expect(opus47Thinking?.effortValues).toEqual(['none', 'low', 'medium', 'high', 'xhigh', 'max']);
   });
 
+  it('keeps Claude 5.5 models on adaptive thinking with effort only', () => {
+    for (const modelId of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-fable-5-2']) {
+      const thinking = getThinking('anthropic', modelId);
+      expect(getDefaultThinkingConfig(thinking)).toEqual({ mode: 'enabled', effort: 'high' });
+      expect(normalizeThinkingConfig(thinking, { mode: 'disabled' })).toEqual({
+        mode: 'enabled',
+        effort: 'low',
+      });
+    }
+    expect(getDefaultThinkingConfig(getThinking('anthropic', 'claude-haiku-5-5'))).toEqual({
+      mode: 'enabled',
+      effort: 'medium',
+    });
+  });
+
   it('models Claude 5 defaults and Fable always-on thinking', () => {
     const fableThinking = getThinking('anthropic', 'claude-fable-5');
     const opusThinking = getThinking('anthropic', 'claude-opus-5');
